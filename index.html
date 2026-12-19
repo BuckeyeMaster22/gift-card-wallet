@@ -279,8 +279,13 @@ function findLogos(store){
     const out=[];
     for(const id of ids){const ent=e.entities?.[id];const cl=ent?.claims?.P154;if(!cl)continue;const file=pickLogoFile(cl);if(!file)continue;
       const site=ent.claims?.P856?.find(c=>c.rank!=='deprecated')?.mainsnak?.datavalue?.value||'';
-      out.push({url:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=400',label:ent.labels?.en?.value||'',desc:ent.descriptions?.en?.value||'',site:cleanDomain(site)});
+      out.push({file,url:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=400',label:ent.labels?.en?.value||'',desc:ent.descriptions?.en?.value||'',site:cleanDomain(site)});
       if(out.length>=4)break}
+    try{if(out.length){
+      const r=await (await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=400&titles='+encodeURIComponent(out.map(o=>'File:'+o.file).join('|')))).json();
+      const byTitle={};for(const pg of Object.values(r.query?.pages||{}))if(pg.imageinfo?.[0]?.thumburl)byTitle[pg.title]=pg.imageinfo[0].thumburl;
+      for(const o of out){const u=byTitle['File:'+o.file.replace(/_/g,' ')];if(/^https:\/\/[a-z]+\.wikimedia\.org\//.test(u||''))o.url=u}
+    }}catch{}
     return out;
   })().catch(()=>{lookCache.delete(key);return[]});
   lookCache.set(key,p);return p;
@@ -387,9 +392,9 @@ $('#searchBtn').onclick=()=>{const q=$('#q'),hidden=q.classList.toggle('hide');$
 $('#q').addEventListener('input',e=>{query=e.target.value;render()});
 
 /* ---------- render ---------- */
-function cardHtml(c,i){
+function cardHtml(c,i,preview){
   const col=c.color||hashColor(c.store),src=logoSrc(c),pct=c.start>0?Math.max(0,Math.min(100,c.balance/c.start*100)):0;
-  return `<button class="card${live(c)?'':' used'}" data-id="${esc(c.id)}" data-i="${i}" style="--cc:${esc(col)}" aria-label="${esc(c.store)} ${money(c.balance)}">
+  return `<button class="card${live(c)||preview?'':' used'}" data-id="${esc(c.id)}" data-i="${i}" style="--cc:${esc(col)}" aria-label="${esc(c.store)} ${money(c.balance)}">
     <div class="wm" ${src?`data-wsrc="${esc(src)}" data-fav="${!c.logo&&!c.logoUrl?1:''}"`:''}><b>${esc(initials(c.store))}</b></div>
     <div class="strip"><span class="who">${plate(c,'s')}<span class="nm">${esc(c.store)}</span>${c.fav?'<span class="fav">★</span>':''}</span><span class="bl"><small>Balance</small><span>${money(c.balance)}</span></span></div>
     <div class="face">${plate(c,'b')}
@@ -517,7 +522,7 @@ function editCard(c){
   const current=()=>({store:storeV()||'Store name',domain:st.domain,color:st.color||hashColor(storeV()),cat:st.cat||'other',
     logo:st.kind==='own'?st.own:'',logoUrl:st.kind==='wiki'?st.logoUrl:'',logoKind:st.kind==='none'?'none':(st.kind||'site'),
     start:num($('#f_start').value),balance:isNew?num($('#f_start').value):num($('#f_bal')?.value),number:$('#f_num').value,exp:$('#f_exp').value,fav:c.fav});
-  const drawPrev=()=>{$('#prev').innerHTML=cardHtml(current(),0);hydrateWm($('#prev'));hydrateLogos($('#prev'));
+  const drawPrev=()=>{$('#prev').innerHTML=cardHtml(current(),0,true);hydrateWm($('#prev'));hydrateLogos($('#prev'));
     const col=st.color||hashColor(storeV());for(const b of $('#sw').children)b.classList.toggle('on',b.dataset.c===col);
     for(const b of $('#cats').children)b.classList.toggle('on',b.dataset.k===(st.cat||'other'))};
   const autoColor=()=>{if(st.colorTouched)return;const src=logoSrc(current());if(!src||st.autoSrc===src)return;st.autoSrc=src;st.color='';
@@ -624,7 +629,7 @@ async function backup(){
   try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Gift card backup'});return}}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Backup saved');
 }
-const okUrl=u=>/^https:\/\/(commons|upload)\.wikimedia\.org\//.test(u||'')?u:'';
+const okUrl=u=>/^https:\/\/(commons|upload|thumb)\.wikimedia\.org\//.test(u||'')?u:'';
 const sanitize=c=>({id:String(c.id),store:String(c.store||'Gift card'),domain:cleanDomain(c.domain||''),color:/^#[0-9a-f]{6}$/i.test(c.color||'')?c.color:'',
   logo:/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(c.logo||'')&&c.logo.length<300000?c.logo:'',logoUrl:okUrl(c.logoUrl),logoKind:['site','wiki','own','none'].includes(c.logoKind)?c.logoKind:'site',logoChecked:!!c.logoChecked,
   cat:CATNAME[c.cat]?c.cat:'',fav:!!c.fav,start:num(c.start),balance:num(c.balance),number:String(c.number||''),pin:String(c.pin||''),added:/^\d{4}-\d\d-\d\d$/.test(c.added||'')?c.added:today(),exp:/^\d{4}-\d\d-\d\d$/.test(c.exp||'')?c.exp:'',note:String(c.note||''),ts:Number(c.ts)||Date.now(),
