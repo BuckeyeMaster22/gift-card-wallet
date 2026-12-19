@@ -25,43 +25,46 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* header */
 header{position:sticky;top:0;z-index:50;background:var(--bg);padding:calc(var(--sat) + 10px) 16px 8px}
 .hrow{display:flex;justify-content:space-between;align-items:center;min-height:44px;max-width:480px;margin:0 auto}
-header h1{font-size:34px;font-weight:700;margin:0;letter-spacing:.01em}
+header h1{font-size:34px;font-weight:700;margin:0}
 .hbtns{display:flex;gap:10px}
-.round{width:36px;height:36px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:22px;line-height:1;color:var(--acc);font-weight:500}
+.round{width:36px;height:36px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;color:var(--acc)}
 .round svg{width:20px;height:20px}
-#doneBtn{color:var(--acc);font-weight:600;font-size:17px;min-height:44px}
-.sum{max-width:480px;margin:2px auto 0;color:var(--mute);font-size:15px}
+#doneBtn{color:var(--acc);font-weight:600;min-height:44px}
+.sum{max-width:480px;margin:2px auto 0;color:var(--mute);font-size:15px;display:flex;justify-content:space-between;gap:8px}
 .sum b{color:var(--ink);font-weight:600}
+#syncDot{font-size:13px}
 
-/* stack */
 main{padding:10px 16px calc(var(--sab) + 40px);max-width:512px;margin:0 auto}
 #stack{position:relative;transition:height .45s cubic-bezier(.2,.8,.2,1)}
 .card{position:absolute;left:0;top:0;width:100%;height:var(--ch);border-radius:14px;overflow:hidden;color:#fff;text-align:left;
-  background-size:cover;background-position:center;box-shadow:0 -1px 0 rgba(255,255,255,.08) inset,0 6px 20px rgba(0,0,0,.35);
-  transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.strip{position:absolute;inset:0 0 auto 0;height:64px;padding:10px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.card.photo .strip{background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.25) 70%,rgba(0,0,0,0))}
-.strip .nm{font-weight:600;font-size:17px;line-height:1.2;padding-top:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.4)}
-.strip .bl{text-align:right;flex:none;text-shadow:0 1px 3px rgba(0,0,0,.4)}
-.strip .bl small{display:block;font-size:11px;font-weight:600;opacity:.85}
-.strip .bl span{font-size:20px;font-weight:600}
-.card .face{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
-.card .face .brand{font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1;overflow-wrap:anywhere}
-.card .face .l4{font-size:15px;opacity:.85;font-variant-numeric:tabular-nums;flex:none}
-.card.used{filter:grayscale(.85) brightness(.75)}
-.card.used .strip .bl span::after{content:" · used"; font-size:13px}
+  box-shadow:0 -1px 0 rgba(255,255,255,.1) inset,0 6px 20px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,.22))}
+.strip{position:absolute;inset:0 0 auto 0;height:62px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.strip .who{display:flex;align-items:center;gap:10px;min-width:0}
+.strip .nm{font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .bl{text-align:right;flex:none}
+.strip .bl small{display:block;font-size:11px;font-weight:600;opacity:.8}
+.strip .bl span{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.lg{flex:none;display:grid;place-items:center;background:#fff;border-radius:9px;overflow:hidden;color:#111;font-weight:800;letter-spacing:-.02em}
+.lg img{width:100%;height:100%;object-fit:contain}
+.lg.s{width:36px;height:36px;border-radius:8px;font-size:14px}
+.lg.s img{padding:3px}
+.lg.b{width:76px;height:76px;border-radius:16px;font-size:28px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.lg.b img{padding:8px}
+.lg.tight img{padding:0}
+.face{position:absolute;left:16px;right:16px;bottom:14px;top:76px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.face .l4{font-size:15px;opacity:.85;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.face .kind{font-size:13px;opacity:.75;margin-top:6px}
+.card.used{filter:grayscale(.85) brightness(.7)}
 
 .empty{border:2px dashed var(--line);border-radius:14px;height:var(--ch);display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px;width:100%}
 .empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
-
 .tip{background:var(--panel);border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:15px;color:var(--mute)}
 .tip b{color:var(--ink)}
 .tip button{color:var(--acc);font-weight:600;margin-top:8px;min-height:32px}
 
-/* detail */
 #detail{margin-top:18px}
 .bal{text-align:center;margin:6px 0 16px}
 .bal small{color:var(--mute);font-size:15px;display:block}
@@ -82,11 +85,10 @@ main{padding:10px 16px calc(var(--sab) + 40px);max-width:512px;margin:0 auto}
 .li .k{color:var(--mute)}
 .li .v{text-align:right;overflow-wrap:anywhere}
 .li small{display:block;color:var(--mute);font-size:13px}
-.li .neg{color:var(--ink)}.li .pos{color:var(--green)}
+.li .pos{color:var(--green)}
 .linkbtn{color:var(--acc);font-weight:500;min-height:32px}
 .del{width:100%;min-height:50px;border-radius:14px;background:var(--panel);color:var(--red);font-weight:600}
 
-/* sheet */
 #sheet{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
 #sheet.on{opacity:1;pointer-events:auto}
 #panel{background:var(--bg);width:100%;max-width:560px;max-height:94vh;overflow-y:auto;border-radius:14px 14px 0 0;padding:8px 16px calc(var(--sab) + 20px);transform:translateY(40px);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -96,32 +98,45 @@ main{padding:10px 16px calc(var(--sab) + 40px);max-width:512px;margin:0 auto}
 .sbar h2{font-size:17px;font-weight:600;margin:0}
 .sbar button{color:var(--acc);min-height:44px;min-width:60px;text-align:left}
 .sbar button.r{text-align:right;font-weight:600}
-.sbar button:disabled{opacity:.4}
-.pick{position:relative;width:100%;aspect-ratio:1.586;border-radius:14px;background:var(--panel2) center/cover;display:grid;place-items:center;color:var(--mute);font-size:15px;text-align:center;margin-bottom:6px;overflow:hidden}
-.pick span{background:rgba(0,0,0,.55);color:#fff;padding:8px 14px;border-radius:20px;font-weight:600}
-.pick.empty-pick span{background:none;color:var(--acc)}
-.under{display:flex;justify-content:space-between;margin-bottom:14px;font-size:15px}
+.prev{position:relative;width:100%;aspect-ratio:1.586;border-radius:14px;overflow:hidden;color:#fff;margin-bottom:12px}
+.prev .card{position:absolute;height:100%;transform:none!important}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.sw-c{width:34px;height:34px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--line) inset}
+.sw-c.on{border-color:var(--ink)}
+.under{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 14px;font-size:15px;flex-wrap:wrap}
+.under .k{color:var(--mute);font-size:13px}
 .form{background:var(--panel);border-radius:14px;overflow:hidden;margin-bottom:14px}
 .form label{display:flex;align-items:center;gap:12px;padding:0 16px;min-height:50px;border-top:1px solid var(--line)}
 .form label:first-child{border-top:0}
-.form label span{width:118px;flex:none;color:var(--ink)}
+.form label span{width:118px;flex:none}
 .form input,.form textarea{flex:1;border:0;background:none;font-size:17px;padding:12px 0;outline:none;text-align:right}
 .form textarea{text-align:left;min-height:70px;resize:none}
 .form input::placeholder,.form textarea::placeholder{color:var(--mute)}
 .hint{color:var(--mute);font-size:13px;margin:-6px 16px 14px}
 .menu{background:var(--panel);border-radius:14px;overflow:hidden;margin-bottom:14px}
-.menu button,.menu label{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:50px;padding:0 16px;border-top:1px solid var(--line);font-size:17px;text-align:left}
+.menu>*{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:50px;padding:0 16px;border-top:1px solid var(--line);font-size:17px;text-align:left}
 .menu>:first-child{border-top:0}
-.menu .blue{color:var(--acc)}
+.menu .blue{color:var(--acc)}.menu .redt{color:var(--red)}
+.menu .info{color:var(--mute);font-size:15px}
 .sw{appearance:none;width:51px;height:31px;border-radius:16px;background:var(--panel2);position:relative;transition:background .2s;flex:none;margin:0}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}
 .sw:checked{background:var(--green)}.sw:checked::after{transform:translateX(20px)}
-.steps{margin:0 0 14px;padding:0 0 0 22px;color:var(--ink);font-size:16px}
-.steps li{margin-bottom:8px}
-.big-amt{width:100%;text-align:center;font-size:44px;font-weight:700;border:0;background:none;outline:none;padding:10px 0;font-variant-numeric:tabular-nums}
+.big-amt{width:100%;text-align:center;font-size:44px;font-weight:700;border:0;background:none;outline:none;padding:10px 0}
 .ctr{text-align:center;color:var(--mute);font-size:15px;margin:0 0 12px}
-#toast{position:fixed;left:50%;top:calc(var(--sat) + 12px);transform:translate(-50%,-80px);background:var(--panel2);color:var(--ink);padding:10px 18px;border-radius:22px;font-size:15px;font-weight:500;z-index:200;transition:transform .3s;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast{position:fixed;left:50%;top:calc(var(--sat) + 12px);transform:translate(-50%,-80px);background:var(--panel2);color:var(--ink);padding:10px 18px;border-radius:22px;font-size:15px;font-weight:500;z-index:200;transition:transform .3s;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:90vw;text-align:center}
 #toast.on{transform:translate(-50%,0)}
+
+/* sign in */
+#auth{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:calc(var(--sat) + 20px) 20px calc(var(--sab) + 20px);overflow-y:auto}
+#auth .box{width:100%;max-width:400px;text-align:center}
+#auth img{width:84px;height:84px;border-radius:20px;margin-bottom:14px}
+#auth h2{font-size:28px;margin:0 0 6px}
+#auth p{color:var(--mute);margin:0 0 22px;font-size:15px}
+#auth .form label span{width:90px;text-align:left}
+#auth .pri{width:100%;min-height:50px;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;margin-bottom:12px}
+#auth .pri:disabled{opacity:.5}
+#auth .err{color:var(--red);font-size:15px;min-height:20px;margin-bottom:10px}
+#auth .links{display:flex;justify-content:space-between;gap:10px}
 </style>
 </head>
 <body>
@@ -134,59 +149,89 @@ main{padding:10px 16px calc(var(--sab) + 40px);max-width:512px;margin:0 auto}
       <button class="round" id="addBtn" aria-label="Add gift card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     </div>
   </div>
-  <div class="sum" id="sum">Loading…</div>
+  <div class="sum"><span id="sum">Loading…</span><span id="syncDot"></span></div>
 </header>
 
 <main>
-  <div class="tip hide" id="installTip"><b>Put this on your Home Screen first.</b> Tap the Share button, then <b>Add to Home Screen</b>. Then open it from that icon and add your cards there. The Home Screen app keeps its own storage, separate from Safari.<br><button id="tipX">Got it</button></div>
+  <div class="tip hide" id="installTip"><b>Put this on your Home Screen.</b> In Safari tap <b>Share → Add to Home Screen</b>. In Chrome tap <b>⋮ → Add to Home screen</b>. Then open it from that icon.<br><button id="tipX">Got it</button></div>
   <div id="stack"></div>
   <div id="detail" class="hide"></div>
 </main>
 
+<div id="auth" class="hide"><div class="box">
+  <img src="apple-touch-icon.png" alt="">
+  <h2 id="authH">Sign in</h2>
+  <p id="authP">Sign in to keep your gift cards in sync on your phone and tablet.</p>
+  <form id="authForm" novalidate>
+    <div class="form">
+      <label><span>Email</span><input id="authEmail" type="email" autocomplete="username" inputmode="email" placeholder="you@email.com" required></label>
+      <label><span>Password</span><input id="authPass" type="password" autocomplete="current-password" placeholder="At least 6 characters" required></label>
+    </div>
+    <div class="err" id="authErr"></div>
+    <button class="pri" id="authGo">Sign in</button>
+  </form>
+  <div class="links"><button class="linkbtn" id="authSwap">Create an account</button><button class="linkbtn" id="authForgot">Forgot password?</button></div>
+</div></div>
+
 <div id="sheet"><div id="panel" role="dialog" aria-modal="true"></div></div>
 <div id="toast"></div>
-<input type="file" id="photoIn" accept="image/*" class="hide">
+<input type="file" id="logoIn" accept="image/*" class="hide">
 <input type="file" id="restoreIn" accept=".json,application/json" class="hide">
 
 <script>
+/* ===== Your Firebase project. Paste the firebaseConfig values here. Leave null to keep cards only on this device. ===== */
+const FIREBASE_CONFIG = null;
+const FB_VER = '13.4.0';
+</script>
+<script>
 {
-/* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+(Number(n)||0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const num=v=>{const n=parseFloat(String(v??'').replace(/[^0-9.]/g,''));return isFinite(n)?Math.round(n*100)/100:0};
+const r2=n=>Math.round(n*100)/100;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const PAL=[['#ff5a36','#c2381c'],['#2f80ed','#1a4fa0'],['#8e44ad','#5b2471'],['#e91e63','#a3123f'],['#0f9d8a','#086357'],['#f39c12','#b86e05'],['#3949ab','#1f2a6e'],['#2d3436','#0f1314'],['#d35400','#8f3800'],['#16a085','#0b5e4d']];
-const pal=s=>{let h=0;for(const c of String(s).toLowerCase())h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
-const last4=n=>{const d=String(n||'').replace(/\s/g,'');return d.slice(-4)};
+const last4=n=>String(n||'').replace(/\s/g,'').slice(-4);
 const PEEK=62;
+let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2400)}
 
-let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
-
-/* ---------- storage (IndexedDB on this phone) ---------- */
-let idb;
-function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('giftcard-wallet',1);
-  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('cards',{keyPath:'id'});d.createObjectStore('photos')};
-  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-function tx(store,mode,fn){return new Promise((res,rej)=>{const t=idb.transaction(store,mode),s=t.objectStore(store),out=fn(s);
-  t.oncomplete=()=>res(out&&'result'in out?out.result:undefined);t.onerror=()=>rej(t.error)})}
-const getAll=()=>tx('cards','readonly',s=>s.getAll());
-const putCard=c=>tx('cards','readwrite',s=>s.put(c));
-const delCard=id=>tx('cards','readwrite',s=>s.delete(id));
-const getPhoto=id=>tx('photos','readonly',s=>s.get(id));
-const putPhoto=(id,b)=>tx('photos','readwrite',s=>s.put(b,id));
-const delPhoto=id=>tx('photos','readwrite',s=>s.delete(id));
-
-let cards=[],urls={},sel=null,showUsed=false;
-try{showUsed=localStorage.getItem('gcw.used')==='1'}catch{}
-
-async function photoUrl(id){
-  if(urls[id]!==undefined)return urls[id];
-  const b=await getPhoto(id);urls[id]=b?URL.createObjectURL(b):null;return urls[id];
+/* ---------- colors & logos ---------- */
+const COLORS=['#d32f2f','#e85d04','#f2a900','#2e7d32','#00897b','#0277bd','#1565c0','#283593','#6a1b9a','#ad1457','#5d4037','#37474f','#1c1c1e','#000000'];
+const hashColor=s=>{let h=0;for(const c of String(s).toLowerCase())h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%12]};
+const norm=s=>String(s||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+const KNOWN=Object.fromEntries(Object.entries({
+ 'amazon':'amazon.com','target':'target.com','walmart':'walmart.com','starbucks':'starbucks.com','best buy':'bestbuy.com','home depot':'homedepot.com','the home depot':'homedepot.com',"lowe's":'lowes.com','apple':'apple.com','app store':'apple.com','itunes':'apple.com','google play':'play.google.com','visa':'visa.com','mastercard':'mastercard.com','american express':'americanexpress.com','amex':'americanexpress.com','vanilla':'vanillagift.com',
+ 'dunkin':'dunkindonuts.com',"dunkin donuts":'dunkindonuts.com','chick-fil-a':'chick-fil-a.com',"mcdonald's":'mcdonalds.com','olive garden':'olivegarden.com',"applebee's":'applebees.com','texas roadhouse':'texasroadhouse.com','buffalo wild wings':'buffalowildwings.com','bww':'buffalowildwings.com','subway':'subway.com','chipotle':'chipotle.com','panera':'panerabread.com','panera bread':'panerabread.com','cracker barrel':'crackerbarrel.com','red lobster':'redlobster.com','outback':'outback.com','outback steakhouse':'outback.com',"wendy's":'wendys.com','taco bell':'tacobell.com','burger king':'bk.com',"domino's":'dominos.com','pizza hut':'pizzahut.com','ihop':'ihop.com',"denny's":'dennys.com','longhorn':'longhornsteakhouse.com','longhorn steakhouse':'longhornsteakhouse.com',"chili's":'chilis.com','red robin':'redrobin.com','cheesecake factory':'thecheesecakefactory.com','the cheesecake factory':'thecheesecakefactory.com','bob evans':'bobevans.com','skyline chili':'skylinechili.com','gold star chili':'goldstarchili.com','tim hortons':'timhortons.com','panda express':'pandaexpress.com',"culver's":'culvers.com','dairy queen':'dairyqueen.com','sonic':'sonicdrivein.com',"arby's":'arbys.com','five guys':'fiveguys.com','raising canes':'raisingcanes.com',"raising cane's":'raisingcanes.com','jimmy johns':'jimmyjohns.com',"jimmy john's":'jimmyjohns.com',
+ "dick's":'dickssportinggoods.com',"dick's sporting goods":'dickssportinggoods.com',"cabela's":'cabelas.com','bass pro':'basspro.com','bass pro shops':'basspro.com','gamestop':'gamestop.com','xbox':'xbox.com','playstation':'playstation.com','nintendo':'nintendo.com','steam':'steampowered.com','roblox':'roblox.com','fortnite':'fortnite.com','netflix':'netflix.com','spotify':'spotify.com','hulu':'hulu.com','disney':'disneyplus.com','doordash':'doordash.com','uber eats':'ubereats.com','uber':'uber.com','lyft':'lyft.com','grubhub':'grubhub.com','instacart':'instacart.com',
+ 'sephora':'sephora.com','ulta':'ulta.com','bath and body works':'bathandbodyworks.com',"kohl's":'kohls.com',"macy's":'macys.com','tj maxx':'tjmaxx.com','tjmaxx':'tjmaxx.com','marshalls':'marshalls.com','homegoods':'homegoods.com','meijer':'meijer.com','kroger':'kroger.com','costco':'costco.com',"sam's club":'samsclub.com','tractor supply':'tractorsupply.com','menards':'menards.com','old navy':'oldnavy.com','gap':'gap.com','nike':'nike.com','adidas':'adidas.com','under armour':'underarmour.com','american eagle':'ae.com','foot locker':'footlocker.com','barnes and noble':'barnesandnoble.com','barnes & noble':'barnesandnoble.com','ebay':'ebay.com','airbnb':'airbnb.com','southwest':'southwest.com','fandango':'fandango.com','amc':'amctheatres.com','amc theatres':'amctheatres.com','regal':'regmovies.com','marcus theatres':'marcustheatres.com','paypal':'paypal.com','shell':'shell.us','speedway':'speedway.com','circle k':'circlek.com','marathon':'marathonbrand.com','sheetz':'sheetz.com','wawa':'wawa.com','jcpenney':'jcpenney.com','ikea':'ikea.com','wayfair':'wayfair.com','petsmart':'petsmart.com','petco':'petco.com','michaels':'michaels.com','hobby lobby':'hobbylobby.com','joann':'joann.com','dollar general':'dollargeneral.com','cvs':'cvs.com','walgreens':'walgreens.com','autozone':'autozone.com',"o'reilly":'oreillyauto.com','advance auto parts':'advanceautoparts.com','jiffy lube':'jiffylube.com','great clips':'greatclips.com','sport clips':'sportclips.com','visa gift card':'visa.com','mastercard gift card':'mastercard.com','dsw':'dsw.com','famous footwear':'famousfootwear.com','torrid':'torrid.com','lululemon':'lululemon.com','victoria\u2019s secret':'victoriassecret.com',"victoria's secret":'victoriassecret.com','pottery barn':'potterybarn.com','williams sonoma':'williams-sonoma.com','crate and barrel':'crateandbarrel.com','bed bath and beyond':'bedbathandbeyond.com','etsy':'etsy.com','chewy':'chewy.com','cinemark':'cinemark.com','topgolf':'topgolf.com','dave and busters':'daveandbusters.com',"dave & buster's":'daveandbusters.com','main event':'mainevent.com'
+}).map(([k,v])=>[norm(k),v]));
+const guessDomain=store=>{const n=norm(store);if(!n)return'';return KNOWN[n]||KNOWN[n.replace(/s$/,'')]||(n+'.com')};
+const cleanDomain=d=>String(d||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[\/?#].*$/,'');
+const faviconUrl=d=>d?`https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=256`:'';
+const initials=s=>{const w=String(s||'?').replace(/[^A-Za-z0-9 &]/g,'').split(/\s+/).filter(x=>x&&x!=='&');return((w[0]||'?')[0]+(w.length>1?w[1][0]:(w[0]||'').slice(1,2))).toUpperCase()};
+const logoOK=new Map(); // src -> true (good) | false (bad)
+function logoHtml(c,size){return `<span class="lg ${size}" data-src="${esc(c.logo||faviconUrl(c.domain))}" data-own="${c.logo?1:''}" data-ini="${esc(initials(c.store))}" style="color:${esc(c.color||hashColor(c.store))}">${esc(initials(c.store))}</span>`}
+function hydrateLogos(root){
+  for(const el of root.querySelectorAll('.lg[data-src]')){
+    const src=el.dataset.src;if(!src)continue;
+    if(logoOK.get(src)===false)continue;
+    const img=new Image();img.alt='';img.referrerPolicy='no-referrer';
+    const show=()=>{el.textContent='';el.appendChild(img);if(el.dataset.own)el.classList.add('tight')};
+    img.onload=()=>{const ok=!!el.dataset.own||img.naturalWidth>=48;logoOK.set(src,ok);if(ok)show()};
+    img.onerror=()=>logoOK.set(src,false);
+    img.src=src;
+  }
 }
-function dropUrl(id){if(urls[id])URL.revokeObjectURL(urls[id]);delete urls[id]}
+// best effort: read the main color out of a logo (only works if the image allows it)
+function logoColor(src){return new Promise(res=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{try{
+  const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');x.drawImage(img,0,0,32,32);const d=x.getImageData(0,0,32,32).data;
+  const bins={};for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/510,s=mx===mn?0:(mx-mn)/(255-Math.abs(mx+mn-255));
+    if(s<.35||l<.12||l>.82)continue;const k=(r>>5)+','+(g>>5)+','+(b>>5);(bins[k]=bins[k]||[0,0,0,0]),bins[k][0]+=r,bins[k][1]+=g,bins[k][2]+=b,bins[k][3]++}
+  const top=Object.values(bins).sort((a,b)=>b[3]-a[3])[0];if(!top||top[3]<20)return res(null);
+  let[r,g,b,n]=top;r/=n;g/=n;b/=n;const L=(.299*r+.587*g+.114*b);if(L>150){const f=150/L;r*=f;g*=f;b*=f}
+  res('#'+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''))}catch{res(null)}};img.onerror=()=>res(null);img.src=src})}
 
 /* ---------- barcode (Code 128) ---------- */
 const C128='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
@@ -206,59 +251,75 @@ function barcodeSvg(txt){
   return `<svg viewBox="0 0 ${total} 60" preserveAspectRatio="none" shape-rendering="crispEdges" fill="#000" role="img" aria-label="Barcode">${bars}</svg>`;
 }
 
+/* ---------- storage: local (this device) ---------- */
+let idb;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('giftcard-wallet',1);
+  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('cards',{keyPath:'id'});d.createObjectStore('photos')};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function tx(mode,fn){return new Promise((res,rej)=>{const t=idb.transaction('cards',mode),out=fn(t.objectStore('cards'));t.oncomplete=()=>res(out?.result);t.onerror=()=>rej(t.error)})}
+const local={getAll:()=>tx('readonly',s=>s.getAll()),put:c=>tx('readwrite',s=>s.put(c)),del:id=>tx('readwrite',s=>s.delete(id)),clear:()=>tx('readwrite',s=>s.clear())};
+
+/* ---------- storage: cloud (Firebase) ---------- */
+let fb=null,col=null,unsub=null,user=null;
+const clean=c=>{const{id,...b}=c;return JSON.parse(JSON.stringify(b))};
+
+let cards=[],sel=null,showUsed=false;
+try{showUsed=localStorage.getItem('gcw.used')==='1'}catch{}
+
+async function save(c){
+  c.updated=Date.now();
+  const i=cards.findIndex(x=>x.id===c.id);if(i>=0)cards[i]=c;else cards.push(c);
+  render();
+  if(col){fb.fs.setDoc(fb.fs.doc(col,c.id),clean(c)).catch(e=>toast(e.code==='permission-denied'?'Not allowed — check the Firestore rules':'Couldn\u2019t sync — will retry'))}
+  else await local.put(c);
+}
+async function remove(id){
+  cards=cards.filter(x=>x.id!==id);render();
+  if(col)fb.fs.deleteDoc(fb.fs.doc(col,id)).catch(()=>toast('Couldn\u2019t delete — try again'));else await local.del(id);
+}
+
 /* ---------- render ---------- */
 function shown(){
-  const act=cards.filter(c=>c.balance>0.004).sort((a,b)=>(b.added||'').localeCompare(a.added||'')||b.ts-a.ts);
-  const used=showUsed?cards.filter(c=>c.balance<=0.004).sort((a,b)=>(b.added||'').localeCompare(a.added||'')):[];
-  return [...act,...used];
+  const by=(a,b)=>(b.added||'').localeCompare(a.added||'')||(b.ts||0)-(a.ts||0);
+  return [...cards.filter(c=>c.balance>0.004).sort(by),...(showUsed?cards.filter(c=>c.balance<=0.004).sort(by):[])];
 }
-async function render(){
+function cardHtml(c,i){
+  const col=c.color||hashColor(c.store);
+  return `<button class="card${c.balance>0.004?'':' used'}" data-id="${esc(c.id)}" data-i="${i}" style="background:${esc(col)}" aria-label="${esc(c.store)} ${money(c.balance)}">
+    <div class="strip"><span class="who">${logoHtml(c,'s')}<span class="nm">${esc(c.store)}</span></span><span class="bl"><small>Balance</small><span>${money(c.balance)}</span></span></div>
+    <div class="face"><span>${logoHtml(c,'b')}<div class="kind">Gift card</div></span>${c.number?`<span class="l4">•••• ${esc(last4(c.number))}</span>`:''}</div></button>`;
+}
+function render(){
   const act=cards.filter(c=>c.balance>0.004),tot=act.reduce((a,c)=>a+c.balance,0);
-  $('#sum').innerHTML=cards.length?`<b>${money(tot)}</b> left on ${act.length} card${act.length===1?'':'s'}`:'No gift cards yet';
+  $('#sum').innerHTML=cards.length?`<span><b>${money(tot)}</b> left on ${act.length} card${act.length===1?'':'s'}</span>`:'No gift cards yet';
   const list=shown(),st=$('#stack');
-  if(!list.length){st.innerHTML=`<button class="empty" id="emptyAdd"><span><b>Add a gift card</b>Take a photo of the front of the card and enter the amount on it.</span></button>`;st.style.height='';$('#emptyAdd').onclick=()=>editCard();layout();return}
-  st.innerHTML=list.map((c,i)=>{const[a,b]=pal(c.store);return `<button class="card${c.balance>0.004?'':' used'}" data-id="${esc(c.id)}" data-i="${i}" style="background-image:linear-gradient(135deg,${a},${b})" aria-label="${esc(c.store)} ${money(c.balance)}">
-    <div class="strip"><span class="nm">${esc(c.store)}</span><span class="bl"><small>Balance</small><span>${money(c.balance)}</span></span></div>
-    <div class="face"><span class="brand">${esc(c.store)}</span>${c.number?`<span class="l4">•••• ${esc(last4(c.number))}</span>`:''}</div></button>`}).join('');
-  for(const el of st.querySelectorAll('.card')){
-    const c=cards.find(x=>x.id===el.dataset.id);
-    if(c.hasPhoto){const u=await photoUrl(c.id);if(u){el.style.backgroundImage=`url("${u}")`;el.classList.add('photo');el.querySelector('.face').classList.add('hide')}}
-  }
-  layout();
+  if(!list.length){st.innerHTML=`<button class="empty" id="emptyAdd"><span><b>Add a gift card</b>Type the store name and the amount. The store's logo is added for you.</span></button>`;st.style.height='';$('#emptyAdd').onclick=()=>editCard();layout();return}
+  st.innerHTML=list.map(cardHtml).join('');
+  hydrateLogos(st);layout();
+  if(sel){if(cards.some(c=>c.id===sel))renderDetail();else closeCard()}
 }
 function layout(){
   const st=$('#stack'),W=st.clientWidth||340,H=Math.round(W/1.586);
   document.documentElement.style.setProperty('--ch',H+'px');
   const els=[...st.querySelectorAll('.card')];if(!els.length)return;
-  if(sel){
-    st.style.height=H+'px';
+  if(sel){st.style.height=H+'px';
     els.forEach(el=>{const on=el.dataset.id===sel;el.style.zIndex=on?999:+el.dataset.i;el.style.transform=on?'translateY(0)':`translateY(${H+120}px)`;el.style.opacity=on?1:0;el.style.pointerEvents=on?'':'none'});
-  }else{
-    st.style.height=(H+(els.length-1)*PEEK)+'px';
-    els.forEach((el,i)=>{el.style.zIndex=i;el.style.transform=`translateY(${i*PEEK}px)`;el.style.opacity=1;el.style.pointerEvents=''});
-  }
+  }else{st.style.height=(H+(els.length-1)*PEEK)+'px';
+    els.forEach((el,i)=>{el.style.zIndex=i;el.style.transform=`translateY(${i*PEEK}px)`;el.style.opacity=1;el.style.pointerEvents=''});}
 }
 addEventListener('resize',layout);
-
 $('#stack').addEventListener('click',e=>{const el=e.target.closest('.card');if(!el)return;sel===el.dataset.id?closeCard():openCard(el.dataset.id)});
 $('#doneBtn').onclick=()=>closeCard();
-
-function openCard(id){
-  sel=id;layout();renderDetail();
-  $('#title').classList.add('hide');$('#doneBtn').classList.remove('hide');$('#addBtn').classList.add('hide');$('#sum').classList.add('hide');
-  scrollTo({top:0,behavior:'smooth'});
-}
-function closeCard(){
-  sel=null;$('#detail').classList.add('hide');layout();
-  $('#title').classList.remove('hide');$('#doneBtn').classList.add('hide');$('#addBtn').classList.remove('hide');$('#sum').classList.remove('hide');
-}
+function openCard(id){sel=id;layout();renderDetail();
+  $('#title').classList.add('hide');$('#doneBtn').classList.remove('hide');$('#addBtn').classList.add('hide');$('.sum').classList.add('hide');scrollTo({top:0,behavior:'smooth'})}
+function closeCard(){sel=null;$('#detail').classList.add('hide');layout();
+  $('#title').classList.remove('hide');$('#doneBtn').classList.add('hide');$('#addBtn').classList.remove('hide');$('.sum').classList.remove('hide')}
 const ICON={spend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
   add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'};
 function renderDetail(){
   const c=cards.find(x=>x.id===sel);if(!c)return closeCard();
-  const pct=c.start>0?Math.max(0,Math.min(100,c.balance/c.start*100)):0;
-  const d=$('#detail');d.classList.remove('hide');
+  const pct=c.start>0?Math.max(0,Math.min(100,c.balance/c.start*100)):0,d=$('#detail');d.classList.remove('hide');
   d.innerHTML=`<div class="bal"><small>Balance</small><div class="big">${money(c.balance)}</div><small>of ${money(c.start)} loaded</small><div class="meter"><i style="width:${pct}%"></i></div></div>
   <div class="acts"><button class="act main" data-a="spend">${ICON.spend}Spend</button><button class="act" data-a="reload">${ICON.add}Add money</button><button class="act" data-a="edit">${ICON.edit}Edit</button></div>
   ${c.number&&code128(c.number)?`<div class="bc">${barcodeSvg(c.number)}<div class="no">${esc(c.number)}</div></div>`:''}
@@ -270,26 +331,23 @@ function renderDetail(){
     ${c.note?`<div class="li"><span class="k">Note</span><span class="v">${esc(c.note)}</span></div>`:''}
     ${!c.number&&!c.pin?`<div class="li"><span class="k">No card number saved</span><button class="linkbtn" data-a="edit">Add</button></div>`:''}
   </div>
-  <div class="group"><h3>History</h3>${(c.log||[]).slice().reverse().map(l=>`<div class="li"><span>${esc(l.note||'')}<small>${esc(fmtDate(l.d))}</small></span><span class="${l.amt<0?'neg':'pos'}">${l.amt<0?'−':'+'}${money(Math.abs(l.amt))}</span></div>`).join('')||'<div class="li"><span class="k">Nothing yet</span></div>'}</div>
+  <div class="group"><h3>History</h3>${(c.log||[]).slice().reverse().map(l=>`<div class="li"><span>${esc(l.note||'')}<small>${esc(fmtDate(l.d))}</small></span><span class="${l.amt<0?'':'pos'}">${l.amt<0?'−':'+'}${money(Math.abs(l.amt))}</span></div>`).join('')||'<div class="li"><span class="k">Nothing yet</span></div>'}</div>
   ${c.balance>0.004?'<button class="del" style="color:var(--acc);margin-bottom:12px" data-a="zero">Mark as used up</button>':''}
   <button class="del" data-a="del">Delete Card</button>`;
 }
 $('#detail').addEventListener('click',async e=>{
-  const b=e.target.closest('[data-a]');if(!b)return;const c=cards.find(x=>x.id===sel);if(!c)return;
-  const a=b.dataset.a;
+  const b=e.target.closest('[data-a]');if(!b)return;const c=cards.find(x=>x.id===sel);if(!c)return;const a=b.dataset.a;
   if(a==='spend')amountSheet(c,'spend');
   if(a==='reload')amountSheet(c,'reload');
   if(a==='edit')editCard(c);
   if(a==='pin'){$('#pinV').textContent=c.pin;b.remove()}
-  if(a==='zero'){await save({...c,balance:0,log:[...(c.log||[]),{d:today(),amt:-c.balance,note:'Marked used up'}]});toast('Marked used up');renderDetail()}
-  if(a==='del'){if(b.dataset.sure){await delCard(c.id);await delPhoto(c.id);dropUrl(c.id);cards=cards.filter(x=>x.id!==c.id);closeCard();render();toast('Card deleted')}else{b.dataset.sure=1;b.textContent='Tap again to delete for good';b.style.background='var(--red)';b.style.color='#fff'}}
+  if(a==='zero'){await save({...c,balance:0,log:[...(c.log||[]),{d:today(),amt:-c.balance,note:'Marked used up'}]});toast('Marked used up')}
+  if(a==='del'){if(b.dataset.sure){const id=c.id;closeCard();await remove(id);toast('Card deleted')}else{b.dataset.sure=1;b.textContent='Tap again to delete for good';b.style.background='var(--red)';b.style.color='#fff'}}
 });
-
-async function save(c){await putCard(c);const i=cards.findIndex(x=>x.id===c.id);if(i>=0)cards[i]=c;else cards.push(c);await render()}
 
 /* ---------- sheets ---------- */
 function openSheet(html){$('#panel').innerHTML='<div class="grab"></div>'+html;$('#sheet').classList.add('on')}
-function closeSheet(){$('#sheet').classList.remove('on');pendingPhoto=undefined}
+function closeSheet(){$('#sheet').classList.remove('on')}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-close]'))closeSheet()});
 
 function amountSheet(c,kind){
@@ -300,24 +358,26 @@ function amountSheet(c,kind){
     <div class="form"><label><span>${sp?'What for':'Note'}</span><input id="amtNote" placeholder="Optional"></label></div>
     <p class="ctr" id="amtAfter"></p>`);
   const inp=$('#amt');setTimeout(()=>inp.focus(),250);
-  const upd=()=>{const v=num(inp.value);$('#amtAfter').textContent=v?'New balance: '+money(sp?Math.max(0,c.balance-v):c.balance+v):''};
-  inp.addEventListener('input',upd);
+  inp.addEventListener('input',()=>{const v=num(inp.value);$('#amtAfter').textContent=v?'New balance: '+money(sp?Math.max(0,c.balance-v):c.balance+v):''});
   const go=async()=>{const v=num(inp.value);if(!v)return inp.focus();
-    const nb=sp?Math.max(0,Math.round((c.balance-v)*100)/100):Math.round((c.balance+v)*100)/100;
-    const nc={...c,balance:nb,start:sp?c.start:Math.round((c.start+v)*100)/100,log:[...(c.log||[]),{d:today(),amt:nb-c.balance,note:$('#amtNote').value.trim()||(sp?'Purchase':'Money added')}]};
-    await save(nc);closeSheet();renderDetail();toast(money(nb)+' left')};
+    const nb=sp?Math.max(0,r2(c.balance-v)):r2(c.balance+v);
+    await save({...c,balance:nb,start:sp?c.start:r2(c.start+v),log:[...(c.log||[]),{d:today(),amt:r2(nb-c.balance),note:$('#amtNote').value.trim()||(sp?'Purchase':'Money added')}]});
+    closeSheet();toast(money(nb)+' left')};
   $('#amtOk').onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 }
 
-let pendingPhoto; // undefined = unchanged, null = remove, Blob = new
-async function editCard(c){
-  const isNew=!c;c=c||{};pendingPhoto=undefined;
-  const cur=c.hasPhoto?await photoUrl(c.id):null;
+function editCard(c){
+  const isNew=!c;c=c?{...c}:{store:'',domain:'',color:''};
+  const st={store:c.store,domain:c.domain||'',domainTouched:!!c.domain&&c.domain!==guessDomain(c.store),color:c.color||'',colorTouched:!!c.color,logo:c.logo||''};
   openSheet(`<div class="sbar"><button data-close>Cancel</button><h2>${isNew?'Add Gift Card':'Edit Card'}</h2><button class="r" id="saveBtn">${isNew?'Add':'Save'}</button></div>
-  <button class="pick${cur?'':' empty-pick'}" id="pick" aria-label="Card photo"><span id="pickTxt">${cur?'Change photo':'Take photo of card front'}</span></button>
-  <div class="under"><span class="k" style="color:var(--mute)">The photo becomes the card face</span>${cur?'<button class="linkbtn" id="rmPhoto" style="color:var(--red)">Remove</button>':''}</div>
+  <div class="prev" id="prev"></div>
+  <div class="swatches" id="sw">${COLORS.map(x=>`<button class="sw-c" data-c="${x}" style="background:${x}" aria-label="Card color ${x}"></button>`).join('')}</div>
   <div class="form">
-    <label><span>Store</span><input id="f_store" value="${esc(c.store||'')}" placeholder="Amazon"></label>
+    <label><span>Store</span><input id="f_store" value="${esc(c.store)}" placeholder="Amazon, Joe's Diner…" autocomplete="off"></label>
+    <label><span>Website</span><input id="f_dom" value="${esc(st.domain)}" placeholder="for the logo" inputmode="url" autocapitalize="none" autocomplete="off"></label>
+  </div>
+  <div class="under"><span class="k" id="logoMsg">The logo comes from the store's website.</span><span><button class="linkbtn" id="ownLogo">${st.logo?'Change my logo':'Use my own logo'}</button> <button class="linkbtn ${st.logo?'':'hide'}" id="rmLogo" style="color:var(--red);margin-left:10px">Remove</button></span></div>
+  <div class="form">
     <label><span>Amount</span><input id="f_start" inputmode="decimal" value="${c.start!=null?c.start.toFixed(2):''}" placeholder="$50.00"></label>
     ${isNew?'':`<label><span>Balance now</span><input id="f_bal" inputmode="decimal" value="${c.balance.toFixed(2)}"></label>`}
   </div>
@@ -331,85 +391,131 @@ async function editCard(c){
     <label><span>Expires</span><input id="f_exp" type="date" value="${esc(c.exp||'')}"></label>
     <label style="align-items:flex-start;padding-top:12px"><span>Note</span><textarea id="f_note" placeholder="From Grandma, birthday…">${esc(c.note||'')}</textarea></label>
   </div>`);
-  if(cur)$('#pick').style.backgroundImage=`url("${cur}")`;
-  $('#pick').onclick=()=>{$('#photoIn').value='';$('#photoIn').click()};
-  if($('#rmPhoto'))$('#rmPhoto').onclick=()=>{pendingPhoto=null;$('#pick').style.backgroundImage='';$('#pick').classList.add('empty-pick');$('#pickTxt').textContent='Take photo of card front';$('#rmPhoto').remove()};
+  let t;
+  const draw=()=>{
+    const store=$('#f_store').value.trim()||'Store name';
+    if(!st.domainTouched){st.domain=guessDomain($('#f_store').value);$('#f_dom').value=st.domain}
+    const src0=st.logo||faviconUrl(st.domain);
+    if(!st.colorTouched&&st.autoSrc!==src0){st.color='';st.autoSrc=''}
+    const color=st.color||hashColor(store);
+    const pc={store,domain:st.domain,color,logo:st.logo,balance:num($('#f_start').value),number:$('#f_num').value};
+    $('#prev').innerHTML=cardHtml(pc,0);hydrateLogos($('#prev'));
+    for(const b of document.querySelectorAll('.sw-c'))b.classList.toggle('on',b.dataset.c===color);
+    const src=st.logo||faviconUrl(st.domain);
+    if(!st.colorTouched&&src&&!st.logo&&st.autoSrc!==src){logoColor(src).then(cc=>{if(cc&&!st.colorTouched&&(st.logo||faviconUrl(st.domain))===src){st.color=cc;st.autoSrc=src;const el=$('#prev .card');if(el)el.style.background=cc;for(const b of document.querySelectorAll('.sw-c'))b.classList.remove('on')}})}
+    $('#logoMsg').textContent=st.logo?'Using your own logo.':(st.domain?'No logo or a blurry one? Use your own.':'Add a website to get the logo.');
+  };
+  const later=()=>{clearTimeout(t);t=setTimeout(draw,350)};
+  $('#f_store').addEventListener('input',later);
+  $('#f_dom').addEventListener('input',()=>{st.domainTouched=true;st.domain=cleanDomain($('#f_dom').value);later()});
+  $('#f_num').addEventListener('input',later);$('#f_start').addEventListener('input',later);
+  $('#sw').addEventListener('click',e=>{const b=e.target.closest('.sw-c');if(!b)return;st.color=b.dataset.c;st.colorTouched=true;draw()});
+  $('#ownLogo').onclick=()=>{$('#logoIn').value='';$('#logoIn').click()};
+  $('#rmLogo').onclick=()=>{st.logo='';$('#rmLogo').classList.add('hide');$('#ownLogo').textContent='Use my own logo';draw()};
+  editCard.setLogo=dataUrl=>{st.logo=dataUrl;$('#rmLogo').classList.remove('hide');$('#ownLogo').textContent='Change my logo';draw()};
+  draw();
   $('#saveBtn').onclick=async()=>{
     const store=$('#f_store').value.trim(),start=num($('#f_start').value);
     if(!store){$('#f_store').focus();return toast('Add the store name')}
     if(!start&&isNew){$('#f_start').focus();return toast('Add the amount')}
-    const id=c.id||newId();
     const balance=isNew?start:num($('#f_bal').value);
-    const nc={...c,id,store,start,balance,number:$('#f_num').value.trim(),pin:$('#f_pin').value.trim(),added:$('#f_added').value||today(),exp:$('#f_exp').value,note:$('#f_note').value.trim(),ts:c.ts||Date.now(),log:c.log||[]};
+    const nc={...c,id:c.id||newId(),store,domain:st.domain,color:st.color||hashColor(store),logo:st.logo||'',start,balance,
+      number:$('#f_num').value.trim(),pin:$('#f_pin').value.trim(),added:$('#f_added').value||today(),exp:$('#f_exp').value,note:$('#f_note').value.trim(),ts:c.ts||Date.now(),log:c.log||[]};
     if(isNew)nc.log=[{d:nc.added,amt:start,note:'Card added'}];
-    else if(balance!==c.balance)nc.log=[...nc.log,{d:today(),amt:Math.round((balance-c.balance)*100)/100,note:'Balance corrected'}];
-    if(pendingPhoto instanceof Blob){await putPhoto(id,pendingPhoto);dropUrl(id);nc.hasPhoto=true}
-    else if(pendingPhoto===null){await delPhoto(id);dropUrl(id);nc.hasPhoto=false}
-    await save(nc);closeSheet();
-    if(sel===id)renderDetail();
-    toast(isNew?'Card added':'Saved');
+    else if(balance!==c.balance)nc.log=[...nc.log,{d:today(),amt:r2(balance-c.balance),note:'Balance corrected'}];
+    await save(nc);closeSheet();toast(isNew?'Card added':'Saved');
   };
 }
-function shrink(file,max=1200){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
-  img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),cv=document.createElement('canvas');
-    cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-    URL.revokeObjectURL(u);cv.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};
+function logoFromFile(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const m=256,s=Math.min(1,m/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(img.width*s));cv.height=Math.max(1,Math.round(img.height*s));cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(u);let d=cv.toDataURL('image/png');if(d.length>120000)d=cv.toDataURL('image/jpeg',.85);res(d)};
   img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
-$('#photoIn').addEventListener('change',async()=>{
-  const f=$('#photoIn').files[0];if(!f)return;
-  try{const b=await shrink(f);pendingPhoto=b;const u=URL.createObjectURL(b);
-    const p=$('#pick');if(p){p.style.backgroundImage=`url("${u}")`;p.classList.remove('empty-pick');$('#pickTxt').textContent='Change photo'}}
-  catch{toast('Couldn\u2019t open that photo')}
-});
+$('#logoIn').addEventListener('change',async()=>{const f=$('#logoIn').files[0];if(!f)return;try{editCard.setLogo?.(await logoFromFile(f))}catch{toast('Couldn\u2019t open that picture')}});
 $('#addBtn').onclick=()=>editCard();
 
 /* ---------- menu, backup ---------- */
 $('#menuBtn').onclick=()=>{
   openSheet(`<div class="sbar"><span></span><h2>Options</h2><button class="r" data-close>Done</button></div>
   <div class="menu"><label>Show used-up cards<input type="checkbox" class="sw" id="usedSw" ${showUsed?'checked':''}></label></div>
+  ${user?`<div class="menu"><div class="info">Syncing as ${esc(user.email)}</div><button class="redt" id="outBtn">Sign out</button></div>`:`<div class="menu"><div class="info">Cards are saved on this device only</div></div>`}
   <div class="menu"><button class="blue" id="bkBtn">Back up my cards</button><button class="blue" id="rsBtn">Restore from backup</button></div>
-  <p class="hint" style="margin-top:-4px">Your cards live only on this phone. Back up now and then, and save the file to iCloud Drive or Files, so you don't lose them if you get a new phone or clear your data.</p>
   <div class="menu"><button class="blue" id="howBtn">Add to Home Screen help</button></div>`);
   $('#usedSw').onchange=e=>{showUsed=e.target.checked;try{localStorage.setItem('gcw.used',showUsed?'1':'0')}catch{};render()};
   $('#bkBtn').onclick=backup;$('#rsBtn').onclick=()=>{$('#restoreIn').value='';$('#restoreIn').click()};
-  $('#howBtn').onclick=howTo;
+  $('#howBtn').onclick=()=>openSheet(`<div class="sbar"><span></span><h2>Add to Home Screen</h2><button class="r" data-close>Done</button></div>
+    <div class="menu"><div><b>iPhone / iPad:</b>&nbsp;Safari → Share → Add to Home Screen</div><div><b>Android:</b>&nbsp;Chrome → ⋮ → Add to Home screen</div><div><b>Samsung Internet:</b>&nbsp;☰ → Add page to → Home screen</div></div>`);
+  if($('#outBtn'))$('#outBtn').onclick=async()=>{closeSheet();await fb.auth.signOut(fb.a)};
 };
-function howTo(){openSheet(`<div class="sbar"><span></span><h2>Add to Home Screen</h2><button class="r" data-close>Done</button></div>
-  <ol class="steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Gift Cards</b> from your Home Screen and add your cards there.</li></ol>
-  <p class="hint" style="margin:0">On Android: in Chrome, tap ⋮ then <b>Add to Home screen</b> or <b>Install app</b>.</p>`)}
-const blobToData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 async function backup(){
-  const photos={};for(const c of cards)if(c.hasPhoto){const b=await getPhoto(c.id);if(b)photos[c.id]=await blobToData(b)}
   const name='gift-cards-backup-'+today()+'.json';
-  const file=new File([JSON.stringify({app:'gift-card-wallet',v:1,cards,photos})],name,{type:'application/json'});
+  const file=new File([JSON.stringify({app:'gift-card-wallet',v:2,cards})],name,{type:'application/json'});
   try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Gift card backup'});return}}catch(e){if(e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();
-  toast('Backup saved');
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Backup saved');
 }
+const sanitize=c=>({id:String(c.id),store:String(c.store||'Gift card'),domain:cleanDomain(c.domain||''),color:/^#[0-9a-f]{6}$/i.test(c.color||'')?c.color:'',logo:/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(c.logo||'')&&c.logo.length<300000?c.logo:'',
+  start:num(c.start),balance:num(c.balance),number:String(c.number||''),pin:String(c.pin||''),added:/^\d{4}-\d\d-\d\d$/.test(c.added||'')?c.added:today(),exp:/^\d{4}-\d\d-\d\d$/.test(c.exp||'')?c.exp:'',note:String(c.note||''),ts:Number(c.ts)||Date.now(),
+  log:Array.isArray(c.log)?c.log.slice(-500).map(l=>({d:String(l.d||''),amt:Number(l.amt)||0,note:String(l.note||'')})):[]});
 $('#restoreIn').addEventListener('change',async()=>{
   const f=$('#restoreIn').files[0];if(!f)return;
-  try{
-    const data=JSON.parse(await f.text());if(data.app!=='gift-card-wallet'||!Array.isArray(data.cards))throw 0;
-    let n=0;
-    for(const c of data.cards){if(!c||typeof c.id!=='string')continue;
-      const clean={id:c.id,store:String(c.store||'Gift card'),start:num(c.start),balance:num(c.balance),number:String(c.number||''),pin:String(c.pin||''),added:String(c.added||today()),exp:String(c.exp||''),note:String(c.note||''),ts:Number(c.ts)||Date.now(),hasPhoto:false,log:Array.isArray(c.log)?c.log.map(l=>({d:String(l.d||''),amt:Number(l.amt)||0,note:String(l.note||'')})):[]};
-      const p=data.photos?.[c.id];
-      if(typeof p==='string'&&p.startsWith('data:image/')){const[h,b64]=p.split(',');const bin=atob(b64),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);await putPhoto(c.id,new Blob([arr],{type:h.slice(5,h.indexOf(';'))}));dropUrl(c.id);clean.hasPhoto=true}
-      await putCard(clean);n++}
-    cards=await getAll();closeSheet();await render();toast(`Restored ${n} card${n===1?'':'s'}`);
-  }catch{toast('That file isn\u2019t a gift card backup')}
+  try{const data=JSON.parse(await f.text());if(data.app!=='gift-card-wallet'||!Array.isArray(data.cards))throw 0;
+    let n=0;for(const c of data.cards){if(!c||typeof c.id!=='string')continue;await save(sanitize(c));n++}
+    closeSheet();toast(`Restored ${n} card${n===1?'':'s'}`)}catch{toast('That file isn\u2019t a gift card backup')}
 });
+
+/* ---------- sign in (only when Firebase is set up) ---------- */
+let signup=false;
+function authMode(up){signup=up;$('#authH').textContent=up?'Create account':'Sign in';$('#authGo').textContent=up?'Create account':'Sign in';
+  $('#authSwap').textContent=up?'I already have an account':'Create an account';$('#authPass').autocomplete=up?'new-password':'current-password';$('#authErr').textContent=''}
+$('#authSwap').onclick=()=>authMode(!signup);
+const AUTH_ERR={'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with that email. Tap "Create an account".',
+  'auth/email-already-in-use':'That email already has an account. Sign in instead.','auth/weak-password':'Use at least 6 characters for the password.','auth/invalid-email':'That email doesn\u2019t look right.',
+  'auth/network-request-failed':'No internet connection. Try again when you\u2019re online.','auth/too-many-requests':'Too many tries. Wait a few minutes and try again.','auth/operation-not-allowed':'Email sign-in isn\u2019t turned on in Firebase (Authentication → Email/Password).'};
+$('#authForm').addEventListener('submit',async e=>{e.preventDefault();
+  const em=$('#authEmail').value.trim(),pw=$('#authPass').value;if(!em||!pw){$('#authErr').textContent='Enter your email and a password.';return}
+  $('#authGo').disabled=true;$('#authErr').textContent='';
+  try{signup?await fb.auth.createUserWithEmailAndPassword(fb.a,em,pw):await fb.auth.signInWithEmailAndPassword(fb.a,em,pw);$('#authPass').value=''}
+  catch(err){$('#authErr').textContent=AUTH_ERR[err.code]||'Something went wrong. Try again.'}
+  $('#authGo').disabled=false});
+$('#authForgot').onclick=async()=>{const em=$('#authEmail').value.trim();if(!em){$('#authErr').textContent='Type your email first, then tap Forgot password.';return}
+  try{await fb.auth.sendPasswordResetEmail(fb.a,em);$('#authErr').textContent='';toast('Password reset email sent')}catch(err){$('#authErr').textContent=AUTH_ERR[err.code]||'Couldn\u2019t send the email.'}};
+
+async function startCloud(){
+  const base=`https://www.gstatic.com/firebasejs/${FB_VER}/`;
+  const [app,auth,fs]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+  const A=app.initializeApp(FIREBASE_CONFIG);
+  let db;try{db=fs.initializeFirestore(A,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch{db=fs.getFirestore(A)}
+  fb={app,auth,fs,a:auth.getAuth(A),db};
+  auth.onAuthStateChanged(fb.a,async u=>{
+    unsub?.();unsub=null;col=null;user=u;cards=[];sel&&closeCard();
+    if(!u){$('#auth').classList.remove('hide');$('#syncDot').textContent='';render();return}
+    $('#auth').classList.add('hide');
+    col=fs.collection(db,'users',u.uid,'cards');
+    // move any cards saved on this device before sign-in into the cloud
+    try{const old=await local.getAll();for(const c of old){const{photo,hasPhoto,...rest}=c;await fs.setDoc(fs.doc(col,c.id),clean(sanitize(rest)))}if(old.length){await local.clear();toast(`Moved ${old.length} card${old.length===1?'':'s'} to your account`)}}catch{}
+    unsub=fs.onSnapshot(col,{includeMetadataChanges:true},snap=>{
+      cards=snap.docs.map(d=>({...d.data(),id:d.id}));
+      $('#syncDot').textContent=snap.metadata.fromCache?'Offline':(snap.metadata.hasPendingWrites?'Syncing…':'Synced ✓');
+      render();
+    },err=>{$('#syncDot').textContent='Sync error';toast(err.code==='permission-denied'?'Not allowed — check the Firestore rules':'Sync stopped — reopen the app')});
+  });
+}
 
 /* ---------- start ---------- */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let tipDone=false;try{tipDone=localStorage.getItem('gcw.tip')==='1'}catch{}
-if(ios&&!standalone&&!tipDone)$('#installTip').classList.remove('hide');
+if(!standalone&&!tipDone&&/Mobi|Android|iPhone|iPad/.test(navigator.userAgent))$('#installTip').classList.remove('hide');
 $('#tipX').onclick=()=>{$('#installTip').classList.add('hide');try{localStorage.setItem('gcw.tip','1')}catch{}};
 (async()=>{
-  try{idb=await openDB();cards=await getAll()}catch{$('#sum').textContent='Storage isn\u2019t available in this browser (private mode?)';return}
-  navigator.storage?.persist?.().catch(()=>{});
-  render();
+  try{idb=await openDB()}catch{}
+  if(FIREBASE_CONFIG){
+    $('#sum').textContent='Connecting…';
+    try{await startCloud()}catch(e){toast('Couldn\u2019t reach the sync service — showing cards on this device');if(idb){cards=await local.getAll();render()}}
+  }else{
+    if(!idb){$('#sum').textContent='Storage isn\u2019t available in this browser (private mode?)';return}
+    navigator.storage?.persist?.().catch(()=>{});
+    cards=await local.getAll();render();
+  }
 })();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
